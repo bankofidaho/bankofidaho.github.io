@@ -251,19 +251,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <a class='ROLoginForgotPasswordLink' href='https://web9.secureinternetbank.com/pbi_pbi1151/ForgotPassword/124103676/1'>Forgot Password?</a>
 
           <!-- Secure Sign-In Section -->
-
-          <script type="text/javascript" src="https://web9.secureinternetbank.com/PBI_PBI1151/js/remoteLoginLoad"></script>
-          <script>
-                var args = {
-                      themeNumber:"1",
-                      applicationPath:"https://web9.secureinternetbank.com/PBI_PBI1151",
-                      formId:"pbi-form",
-                      passwordId: "pbi-password",
-                      routingTransit:"124103676",
-                      usernameId:"pbi-username"
-                };
-                new PBI.RemoteLogin(args);
-          </script>
         </div>
         <div id="fiservBOLoginContainer" style="display:none;">
 
@@ -278,25 +265,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <td><input class="BOLoginPasswordInput" type="password" name="password" id="ebc-password"></td>
               </tr>
             </tbody></table>
-            <input class="BOLoginSubmitButton" type="submit" value="Login" id="ebcsubmit" disabled="disabled">
+            <input class="BOLoginSubmitButton" type="submit" value="Login" id="ebcsubmit">
           </form>
           <a class='BOLoginLostTokenLink' href='https://web9.secureinternetbank.com/EBC_EBC1151/PhysicalToken/LostOrDamaged/124103676/6716'>Lost or Damaged Token</a>
           <a class='BOLoginForgotPasswordLink' href='https://web9.secureinternetbank.com/EBC_EBC1151/ForgotPassword/124103676/6716'>Forgot password or PIN?</a>
-
-          <script type="text/javascript" src="https://web9.secureinternetbank.com/EBC_EBC1151/js/Remoteloginload"></script>
-          <script>
-            var args = {
-
-              applicationPath: "https://web9.secureinternetbank.com/EBC_EBC1151",
-              formId: "ebc-form",
-              passwordId: "ebc-password",
-              routingTransit: "124103676",
-              profileNumber: 6716,
-              usernameId: "ebc-username"
-            }
-            new EBC.RemoteLogin(args);
-            document.getElementById("ebcsubmit").disabled=false;
-          </script>
 
         </div>
         <!-- END FISERV CODE -->
@@ -735,5 +707,16 @@ $( document ).ready(function() {
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-55QQ5KP"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<!-- Class demo: the login forms never send anything anywhere. -->
+<script>
+  document.querySelectorAll("#pbi-form, #ebc-form").forEach(function (form) {
+    form.setAttribute("action", "#");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.reset();
+      alert("Gotcha! This is a fake Bank of Idaho page for a Boise State cybersecurity class. Nothing you typed was sent anywhere. Always check the address bar before you log in.");
+    });
+  });
+</script>
 </body>
 </html>
